@@ -28,6 +28,7 @@ body{background:#0b0d12;padding:30px;display:flex;flex-wrap:wrap;gap:40px}
 .sym.on{background:rgba(255,255,255,.9)}.sym.on svg{stroke:#111}
 .hint{position:absolute;font-size:12px;color:#fff;opacity:.75}
 .abs{position:absolute}
+.soft{position:absolute;inset:0;background:rgba(0,0,0,.12);backdrop-filter:blur(7px)}
 </style></head><body>
 <script>
 const P={
@@ -78,8 +79,8 @@ h+=phone('2 · Suche – S-Pen Handschrift',st+`<div class="clock"><h1>9:41</h1>
 <div class="abs" style="top:500px;left:26px;font-size:22px">Kor<span style="opacity:.5">|</span></div>
 <div class="glass abs" style="top:550px;left:20px;right:20px;padding:12px">${[["Korb – Einkaufsliste","note"],["Kontakte: Korbinian","users"],["Web: „Kor…“ suchen","globe"]].map(a=>`<div style="display:flex;gap:12px;align-items:center;padding:8px"><div class="ic glass" style="width:38px;height:38px;border-radius:12px">${svg(a[1]).replace('<svg','<svg style="width:20px;height:20px"')}</div>${a[0]}</div>`).join('')}</div>
 <div class="hint" style="top:820px;left:30px;right:30px;text-align:center">Mit dem Finger tippen öffnet die Tastatur · Schreiben nur im Feld</div>`);
-h+=phone('3 · App-Raster',st+`<div class="glass" style="margin:10px 18px;padding:12px 18px;font-size:14px;display:flex;gap:8px;align-items:center;border-radius:22px"><span class="sym" style="width:20px;height:20px">${svg('search')}</span>Apps durchsuchen</div><div style="height:20px"></div>`+grid(20,4)+
-`<div class="glass abs" style="bottom:28px;left:22px;right:22px;padding:8px;display:flex;justify-content:space-between;border-radius:32px">${cats.map((c,i)=>`<span class="sym ${i==2?'on':''}">${svg(c)}</span>`).join('')}</div>`);
+h+=phone('3 · App-Raster',`<div class="soft"></div><div class="abs" style="inset:0">`+st+`<div class="glass" style="margin:10px 18px;padding:12px 18px;font-size:14px;display:flex;gap:8px;align-items:center;border-radius:22px"><span class="sym" style="width:20px;height:20px">${svg('search')}</span>Apps durchsuchen</div><div style="height:20px"></div>`+grid(20,4)+
+`<div class="glass abs" style="bottom:28px;left:22px;right:22px;padding:8px;display:flex;justify-content:space-between;border-radius:32px">${cats.map((c,i)=>`<span class="sym ${i==2?'on':''}">${svg(c)}</span>`).join('')}</div>`+'</div>');
 h+=phone('4 · Bearbeiten – Feinpositionierung',st+`<div class="abs" style="inset:60px 10px 220px;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:24px 24px;border:1px dashed rgba(255,255,255,.4);border-radius:18px"></div>
 ${app(A[4],'position:absolute;top:150px;left:60px')}${app(A[8],'position:absolute;top:150px;left:180px')}
 <div class="abs" style="top:262px;left:125px;outline:2px solid #fff;border-radius:22px;padding:6px">${app(A[3])}</div>
@@ -92,11 +93,11 @@ ${app(A[6],'position:absolute;top:400px;left:250px')}${app(A[7],'position:absolu
 <div style="display:flex;gap:8px;margin-top:14px;align-items:center">${['◀','▲','▼','▶'].map(x=>`<span class="sym glass" style="width:40px;height:40px">${x}</span>`).join('')}<span class="glass" style="padding:10px 14px;border-radius:20px;margin-left:auto">Fertig</span></div></div>`);
 h+=phone('5 · Gesten-Einstellungen',st+`<div style="padding:20px 24px;font-size:28px;font-weight:600">Gesten</div>${[["↓","Wischen nach unten","Suche"],["↑","Wischen nach oben","App-Raster"],["←","Wischen nach links","Kalender"],["→","Wischen nach rechts","Widgets"],["⇊","Doppeltippen","Sperren"],["✋","Lange drücken","Bearbeiten"],["✎","Gezeichnet: „W“","Chat"],["✎","Gezeichnet: „K“","Kamera"]].map(g=>`<div class="glass" style="margin:8px 18px;padding:13px 18px;display:flex;justify-content:space-between;font-size:14px;border-radius:20px"><span>${g[0]}&nbsp;&nbsp;${g[1]}</span><span style="opacity:.75">${g[2]} ›</span></div>`).join('')}<div class="glass" style="margin:16px 18px;padding:15px;text-align:center;border-radius:20px">+ Neue Geste zeichnen</div>`);
 h+=`<div><div class="lbl">6 · Tab S10 FE+ – Startbildschirm (quer)</div><div class="dev tab"><div class="scr">${st}
-<div class="abs" style="left:44px;top:80px;width:340px"><div class="clock" style="text-align:left;margin:0"><h1>9:41</h1><p>Dienstag, 8. Dezember</p></div>
-<div class="glass" style="margin-top:24px;padding:18px 20px;font-size:15px;line-height:2">4° Berlin, bewölkt<br>10:00 Team-Meeting<br>14:30 Zahnarzt</div></div>
+<div class="glass abs" style="left:40px;top:90px;width:350px;padding:26px 24px;text-align:center"><div class="clock" style="margin:0"><h1>9:41</h1><p>Dienstag, 8. Dezember</p></div>
+<div style="height:1px;background:rgba(255,255,255,.3);margin:20px 0"></div><div style="font-size:15px;line-height:2.1">4° Berlin, bewölkt<br>10:00 Team-Meeting<br>14:30 Zahnarzt</div></div>
 <div class="abs" style="left:440px;top:90px;right:30px">${grid(14,4,7,'34px 0')}</div>
 <div class="dock glass" style="left:330px;right:330px;bottom:24px">${[0,1,4,2,3,8,7].map(i=>app(A[i])).join('')}</div></div></div></div>`;
-h+=`<div><div class="lbl">7 · Tab – App-Raster mit Symbol-Leiste</div><div class="dev tab"><div class="scr"><div class="dim" style="background:rgba(0,0,0,.15)"></div>${'<div class="abs" style="inset:0">'+st}
+h+=`<div><div class="lbl">7 · Tab – App-Raster mit Symbol-Leiste</div><div class="dev tab"><div class="scr"><div class="soft"></div>${'<div class="abs" style="inset:0">'+st}
 <div class="glass abs" style="left:20px;top:70px;bottom:24px;width:76px;padding:12px 0;display:flex;flex-direction:column;align-items:center;justify-content:space-around;border-radius:38px">${cats.map((c,i)=>`<span class="sym ${i==2?'on':''}">${svg(c)}</span>`).join('')}</div>
 <div class="glass abs" style="left:130px;right:30px;top:70px;padding:14px 20px;display:flex;gap:8px;align-items:center;border-radius:24px"><span class="sym" style="width:20px;height:20px">${svg('search')}</span>Apps durchsuchen – mit Stift schreiben oder tippen</div>
 <div class="abs" style="left:130px;right:30px;top:170px">${grid(24,0,9,'34px 0')}</div></div></div></div></div>`;
