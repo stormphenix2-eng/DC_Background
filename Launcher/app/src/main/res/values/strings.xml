@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DC Launcher</string>
+    <string name="settings_title">DC Launcher Einstellungen</string>
+    <string name="accessibility_label">DC Launcher – Gesten</string>
+    <string name="accessibility_description">Wird nur benötigt, damit Gesten den Bildschirm sperren, die Benachrichtigungen, die Schnelleinstellungen oder die letzten Apps öffnen können. Es werden keine Inhalte gelesen.</string>
+</resources>
