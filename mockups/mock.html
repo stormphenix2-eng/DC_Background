@@ -1,0 +1,65 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;font-family:"DejaVu Sans",sans-serif}
+body{background:#0b0d12;padding:30px;display:flex;flex-wrap:wrap;gap:40px}
+.dev{border-radius:46px;padding:12px;background:#222;box-shadow:0 0 0 2px #444}
+.scr{position:relative;overflow:hidden;border-radius:36px;color:#fff;
+ background:radial-gradient(circle at 20% 20%,#3a4cc9,transparent 50%),radial-gradient(circle at 80% 70%,#b03a7a,transparent 55%),#121426}
+.phone .scr{width:412px;height:900px}
+.tab .scr{width:1280px;height:820px;border-radius:24px}
+.lbl{color:#aab;font-size:22px;margin:0 0 12px 10px}
+.status{display:flex;justify-content:space-between;padding:16px 28px;font-size:14px;opacity:.85}
+.clock{text-align:center;margin-top:40px}.clock h1{font-size:84px;font-weight:300}.clock p{opacity:.8}
+.card{background:rgba(255,255,255,.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.15);border-radius:22px}
+.wx{margin:24px 24px;padding:16px 20px;display:flex;justify-content:space-between;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 0;padding:0 18px;justify-items:center}
+.app{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;width:76px}
+.ic{width:60px;height:60px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.dock{position:absolute;bottom:60px;left:18px;right:18px;padding:12px 6px;display:flex;justify-content:space-around}
+.dock .app span{display:none}
+.search{position:absolute;bottom:18px;left:40px;right:40px;height:34px;display:flex;align-items:center;justify-content:center;font-size:13px;opacity:.8}
+.dim{position:absolute;inset:0;background:rgba(5,6,15,.6);backdrop-filter:blur(6px)}
+.tabs{display:flex;gap:8px;padding:10px 16px;overflow:hidden}
+.chip{padding:8px 14px;border-radius:20px;font-size:13px;background:rgba(255,255,255,.1);white-space:nowrap}
+.chip.on{background:#7c8cff;color:#000;font-weight:bold}
+.hint{position:absolute;font-size:12px;color:#ffd76a}
+svg{position:absolute}
+</style></head><body>
+<script>
+const A=[["Telefon","#2ecc71"],["Nachr.","#3498db"],["Kamera","#555"],["Galerie","#e67e22"],["Browser","#4285f4"],["Mail","#e74c3c"],["Kalender","#1abc9c"],["Notizen","#f1c40f"],["Musik","#9b59b6"],["Video","#c0392b"],["Karten","#27ae60"],["Wetter","#2980b9"],["Rechner","#7f8c8d"],["Uhr","#34495e"],["Dateien","#d35400"],["Store","#16a085"],["Chat","#25a35a"],["Fotos","#f39c12"],["Spiele","#8e44ad"],["Banking","#2c3e50"],["Fitness","#e84393"],["Podcast","#6c5ce7"],["Shop","#fd7e14"],["Einst.","#636e72"]];
+const app=(a,s='')=>`<div class="app" style="${s}"><div class="ic" style="background:linear-gradient(135deg,${a[1]},${a[1]}99)">${a[0][0]}</div><span>${a[0]}</span></div>`;
+const grid=(n,o=0,c=4)=>`<div class="grid" style="grid-template-columns:repeat(${c},1fr)">${A.slice(o,o+n).map(a=>app(a)).join('')}</div>`;
+const st=`<div class="status"><span>9:41</span><span>5G ▮▮▮ 87%</span></div>`;
+const dock=`<div class="dock card">${[0,1,4,2].map(i=>app(A[i])).join('')}</div>`;
+const phone=(l,c)=>`<div><div class="lbl">${l}</div><div class="dev phone"><div class="scr">${c}</div></div></div>`;
+let h='';
+h+=phone('1 · Startbildschirm',st+`<div class="clock"><h1>9:41</h1><p>Dienstag, 8. Dezember</p></div><div class="wx card"><span>☁ 4° Berlin</span><span>📅 10:00 Team-Meeting</span></div>`+grid(8,4)+dock+`<div class="search card">Nach unten wischen = Suche</div>`);
+h+=phone('2 · Suche – S-Pen Handschrift',st+`<div class="clock" style="filter:blur(4px);opacity:.4"><h1>9:41</h1></div><div class="dim"></div>
+<div class="card" style="position:absolute;top:300px;left:20px;right:20px;height:190px;border:2px solid #7c8cff;box-shadow:0 0 30px #7c8cff88">
+<div style="padding:12px 18px;font-size:13px;color:#aab">✎ Mit dem Stift hier schreiben</div>
+<svg width="372" height="150" style="top:30px;left:0"><path d="M40 110 L40 30 M40 70 Q70 30 80 30 M40 70 L85 112" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M120 85 Q120 60 145 60 Q170 60 170 85 Q170 110 145 110 Q120 110 120 85" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M205 60 L205 110 M205 80 Q215 60 235 62" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".5"/></svg></div>
+<div style="position:absolute;top:510px;left:24px;font-size:22px">Kor<span style="opacity:.5">|</span></div>
+<div class="card" style="position:absolute;top:560px;left:20px;right:20px;padding:14px">${[["Korb – Einkaufsliste","#f1c40f"],["Kontakte: Korbinian","#2ecc71"],["Web: „Kor…“ suchen","#4285f4"]].map(a=>`<div style="display:flex;gap:12px;align-items:center;padding:8px"><div class="ic" style="width:36px;height:36px;font-size:16px;background:${a[1]}">${a[0][0]}</div>${a[0]}</div>`).join('')}</div>
+<div class="hint" style="top:820px;left:30px;right:30px;text-align:center">Mit dem Finger tippen öffnet die Tastatur · Schreiben nur im Feld</div>`);
+h+=phone('3 · App-Raster mit Kategorien',st+`<div class="card" style="margin:10px 18px;padding:12px 18px;font-size:14px;opacity:.9">🔍 Apps durchsuchen</div><div class="tabs">${['Alle','Social','Medien','Tools','Spiele','Shop'].map((t,i)=>`<span class="chip ${i==2?'on':''}">${t}</span>`).join('')}</div><div style="height:16px"></div>`+grid(16,4)+`<div class="hint" style="bottom:30px;left:0;right:0;text-align:center">← wischen wechselt die Kategorie →</div>`);
+h+=phone('4 · Bearbeiten – Feinpositionierung',st+`<div style="position:absolute;inset:60px 10px 200px;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:24px 24px;border:1px dashed #fff5;border-radius:18px"></div>
+${app(A[4],'position:absolute;top:150px;left:60px')}${app(A[8],'position:absolute;top:150px;left:180px')}
+<div style="position:absolute;top:262px;left:125px;outline:2px solid #ffd76a;border-radius:20px;padding:6px">${app(A[3])}</div>
+${app(A[6],'position:absolute;top:400px;left:250px')}${app(A[7],'position:absolute;top:400px;left:60px')}
+<div class="hint" style="top:240px;left:215px">↔ ↕ frei verschieben</div>
+<div class="card" style="position:absolute;bottom:24px;left:16px;right:16px;padding:16px;font-size:13px">
+<div style="display:flex;justify-content:space-between"><b>Galerie</b><span>X 132 px · Y 270 px</span></div>
+<div style="margin:12px 0 4px">Rastergröße: 24 px (feines Raster)</div><div style="height:6px;background:#fff3;border-radius:3px"><div style="width:30%;height:6px;background:#7c8cff;border-radius:3px"></div></div>
+<div style="margin:12px 0 4px">Icon-Größe: 100 %</div><div style="height:6px;background:#fff3;border-radius:3px"><div style="width:55%;height:6px;background:#7c8cff;border-radius:3px"></div></div>
+<div style="display:flex;gap:8px;margin-top:14px"><span class="chip">◀</span><span class="chip">▲</span><span class="chip">▼</span><span class="chip">▶</span><span class="chip">Einrasten: An</span><span class="chip on">Fertig</span></div></div>`);
+h+=phone('5 · Gesten-Einstellungen',st+`<div style="padding:20px 24px;font-size:26px">Gesten</div>${[["↓ Wischen nach unten","Suche (Stift/Finger)"],["↑ Wischen nach oben","App-Raster"],["← Wischen nach links","Kalender"],["→ Wischen nach rechts","Widget-Seite"],["⇊ Doppeltippen","Bildschirm sperren"],["✋ Lange drücken","Bearbeiten-Modus"],["✎ Gezeichnet: „W“","WhatsApp-ähnl. Chat"],["✎ Gezeichnet: „K“","Kamera"]].map(g=>`<div class="card" style="margin:8px 18px;padding:14px 18px;display:flex;justify-content:space-between;font-size:14px"><span>${g[0]}</span><span style="color:#9fb0ff">${g[1]}</span></div>`).join('')}<div class="card" style="margin:16px 18px;padding:16px;text-align:center;color:#ffd76a">+ Neue Geste zeichnen (Stift oder Finger)</div>`);
+h+=`<div><div class="lbl">6 · Tab S10 FE+ – Startbildschirm (quer)</div><div class="dev tab"><div class="scr">${st}
+<div style="position:absolute;left:40px;top:80px;width:360px"><div class="clock" style="text-align:left;margin:0"><h1>9:41</h1><p>Dienstag, 8. Dezember</p></div>
+<div class="card" style="margin-top:24px;padding:18px;font-size:15px;line-height:2">☁ 4° Berlin, bewölkt<br>📅 10:00 Team-Meeting<br>📅 14:30 Zahnarzt</div></div>
+<div style="position:absolute;left:440px;top:90px;right:30px"><div class="grid" style="grid-template-columns:repeat(7,1fr);gap:34px 0">${A.slice(4,25).map(a=>app(a)).join('')}</div></div>
+<div class="dock card" style="left:300px;right:300px;bottom:24px">${[0,1,4,2,3,8,7].map(i=>app(A[i])).join('')}</div></div></div></div>`;
+h+=`<div><div class="lbl">7 · Tab – App-Raster mit Seitenleiste</div><div class="dev tab"><div class="scr">${st}
+<div class="card" style="position:absolute;left:20px;top:60px;bottom:20px;width:220px;padding:16px">${['Alle','Kommunikation','Social','Medien','Tools','Spiele','Shopping','Versteckt 🔒'].map((t,i)=>`<div style="padding:12px;border-radius:12px;margin-bottom:4px;${i==3?'background:#7c8cff;color:#000;font-weight:bold':''}">${t}</div>`).join('')}</div>
+<div class="card" style="position:absolute;left:270px;right:30px;top:60px;padding:14px 20px">🔍 Apps durchsuchen – mit Stift hineinschreiben oder tippen</div>
+<div style="position:absolute;left:270px;right:30px;top:150px"><div class="grid" style="grid-template-columns:repeat(8,1fr);gap:34px 0">${A.map(a=>app(a)).join('')}</div></div></div></div></div>`;
+document.body.innerHTML=h;
+</script></body></html>
